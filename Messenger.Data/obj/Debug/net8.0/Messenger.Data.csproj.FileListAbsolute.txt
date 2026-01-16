@@ -1,0 +1,17 @@
+D:\CorporateMessenger\Messenger.Data\bin\Debug\net8.0\Messenger.Data.deps.json
+D:\CorporateMessenger\Messenger.Data\bin\Debug\net8.0\Messenger.Data.runtimeconfig.json
+D:\CorporateMessenger\Messenger.Data\bin\Debug\net8.0\Messenger.Data.dll
+D:\CorporateMessenger\Messenger.Data\bin\Debug\net8.0\Messenger.Data.pdb
+D:\CorporateMessenger\Messenger.Data\bin\Debug\net8.0\Messenger.Core.dll
+D:\CorporateMessenger\Messenger.Data\bin\Debug\net8.0\Messenger.Core.pdb
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenger.Data.csproj.AssemblyReference.cache
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenger.Data.GeneratedMSBuildEditorConfig.editorconfig
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenger.Data.AssemblyInfoInputs.cache
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenger.Data.AssemblyInfo.cs
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenger.Data.csproj.CoreCompileInputs.cache
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenge.B39EE74B.Up2Date
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenger.Data.dll
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\refint\Messenger.Data.dll
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenger.Data.pdb
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\Messenger.Data.genruntimeconfig.cache
+D:\CorporateMessenger\Messenger.Data\obj\Debug\net8.0\ref\Messenger.Data.dll

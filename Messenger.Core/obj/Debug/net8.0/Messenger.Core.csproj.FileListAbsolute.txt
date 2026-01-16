@@ -1,0 +1,11 @@
+D:\CorporateMessenger\Messenger.Core\bin\Debug\net8.0\Messenger.Core.deps.json
+D:\CorporateMessenger\Messenger.Core\bin\Debug\net8.0\Messenger.Core.dll
+D:\CorporateMessenger\Messenger.Core\bin\Debug\net8.0\Messenger.Core.pdb
+D:\CorporateMessenger\Messenger.Core\obj\Debug\net8.0\Messenger.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\CorporateMessenger\Messenger.Core\obj\Debug\net8.0\Messenger.Core.AssemblyInfoInputs.cache
+D:\CorporateMessenger\Messenger.Core\obj\Debug\net8.0\Messenger.Core.AssemblyInfo.cs
+D:\CorporateMessenger\Messenger.Core\obj\Debug\net8.0\Messenger.Core.csproj.CoreCompileInputs.cache
+D:\CorporateMessenger\Messenger.Core\obj\Debug\net8.0\Messenger.Core.dll
+D:\CorporateMessenger\Messenger.Core\obj\Debug\net8.0\refint\Messenger.Core.dll
+D:\CorporateMessenger\Messenger.Core\obj\Debug\net8.0\Messenger.Core.pdb
+D:\CorporateMessenger\Messenger.Core\obj\Debug\net8.0\ref\Messenger.Core.dll
