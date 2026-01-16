@@ -1,0 +1,130 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "Protos/common.proto";
+import "Protos/auth.proto";
+
+option csharp_namespace = "Messenger.Core";
+
+package chat;
+
+enum ChatType {
+  PRIVATE = 0;
+  GROUP = 1;
+  CHANNEL = 2;
+  DEPARTMENT = 3;
+}
+
+message ChatMessage {
+  string id = 1;
+  string chat_id = 2;
+  string sender_id = 3;
+  string sender_name = 4;
+  string content = 5;
+  MessageType message_type = 6;
+  repeated Attachment attachments = 7;
+  google.protobuf.Timestamp sent_at = 8;
+  bool is_edited = 9;
+  google.protobuf.Timestamp edited_at = 10;
+  bool is_read = 11;
+  repeated string read_by = 12;
+}
+
+enum MessageType {
+  TEXT = 0;
+  FILE = 1;
+  IMAGE = 2;
+  VIDEO = 3;
+  AUDIO = 4;
+  SYSTEM = 5;
+}
+
+message Attachment {
+  string id = 1;
+  string file_name = 2;
+  string file_url = 3;
+  string file_type = 4;
+  int64 file_size = 5;
+  bytes thumbnail = 6;
+}
+
+message Chat {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  ChatType type = 4;
+  string avatar_url = 5;
+  repeated ChatMember members = 6;
+  ChatMessage last_message = 7;
+  int32 unread_count = 8;
+  bool is_muted = 9;
+  bool is_pinned = 10;
+  google.protobuf.Timestamp created_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+}
+
+message ChatMember {
+  string user_id = 1;
+  string username = 2;
+  string full_name = 3;
+  string avatar_url = 4;
+  auth.UserStatus status = 5;
+  string role = 6;
+  google.protobuf.Timestamp joined_at = 7;
+}
+
+message CreateChatRequest {
+  ChatType type = 1;
+  string name = 2;
+  string description = 3;
+  repeated string member_ids = 4;
+}
+
+message SendMessageRequest {
+  string chat_id = 1;
+  string content = 2;
+  MessageType message_type = 3;
+  repeated Attachment attachments = 4;
+  string reply_to_message_id = 5;
+}
+
+message GetMessagesRequest {
+  string chat_id = 1;
+  common.PaginationRequest pagination = 2;
+  google.protobuf.Timestamp before = 3;
+}
+
+message GetMessagesResponse {
+  repeated ChatMessage messages = 1;
+  common.PaginationResponse pagination = 2;
+}
+
+service ChatService {
+  rpc GetUserChats(common.EmptyRequest) returns (GetChatsResponse);
+  rpc CreateChat(CreateChatRequest) returns (Chat);
+  rpc SendMessage(SendMessageRequest) returns (ChatMessage);
+  rpc GetMessages(GetMessagesRequest) returns (GetMessagesResponse);
+  rpc MarkAsRead(MarkAsReadRequest) returns (common.StatusResponse);
+  rpc DeleteMessage(DeleteMessageRequest) returns (common.StatusResponse);
+  rpc EditMessage(EditMessageRequest) returns (common.StatusResponse);
+}
+
+message GetChatsResponse {
+  repeated Chat chats = 1;
+}
+
+message MarkAsReadRequest {
+  string message_id = 1;
+  string chat_id = 2;
+}
+
+message DeleteMessageRequest {
+  string message_id = 1;
+  string chat_id = 2;
+}
+
+message EditMessageRequest {
+  string message_id = 1;
+  string chat_id = 2;
+  string new_content = 3;
+}

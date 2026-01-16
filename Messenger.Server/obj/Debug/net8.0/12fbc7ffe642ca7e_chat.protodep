@@ -1,0 +1,5 @@
+obj\Debug\net8.0\Protos/Chat.cs \
+obj\Debug\net8.0\Protos/ChatGrpc.cs: C:/Users/St/.nuget/packages/grpc.tools/2.58.0/build/native/include/google/protobuf/timestamp.proto\
+ Protos/common.proto\
+ Protos/auth.proto\
+ Protos/chat.proto

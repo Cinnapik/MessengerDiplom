@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option csharp_namespace = "Messenger.Core";
+
+package common;
+
+message StatusResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message EmptyRequest {}
+
+message Error {
+  string code = 1;
+  string message = 2;
+}
+
+message PaginationRequest {
+  int32 page_number = 1;
+  int32 page_size = 2;
+}
+
+message PaginationResponse {
+  int32 total_count = 1;
+  int32 total_pages = 2;
+  int32 current_page = 3;
+}

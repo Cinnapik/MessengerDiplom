@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "Protos/common.proto";
+import "Protos/auth.proto";
+
+option csharp_namespace = "Messenger.Core";
+
+package user;
+
+message SearchUsersRequest {
+  string query = 1;
+  common.PaginationRequest pagination = 2;
+  string department = 3;
+}
+
+message SearchUsersResponse {
+  repeated auth.UserProfile users = 1;
+  common.PaginationResponse pagination = 2;
+}
+
+message UpdateProfileRequest {
+  string first_name = 1;
+  string last_name = 2;
+  string email = 3;
+  string department = 4;
+  string position = 5;
+  string avatar_url = 6;
+  auth.UserStatus status = 7;
+}
+
+message ChangePasswordRequest {
+  string old_password = 1;
+  string new_password = 2;
+}
+
+service UserService {
+  rpc SearchUsers(SearchUsersRequest) returns (SearchUsersResponse);
+  rpc GetUserProfile(GetUserProfileRequest) returns (auth.UserProfile);
+  rpc UpdateProfile(UpdateProfileRequest) returns (auth.UserProfile);
+  rpc ChangePassword(ChangePasswordRequest) returns (common.StatusResponse);
+  rpc GetUsersStatus(GetUsersStatusRequest) returns (GetUsersStatusResponse);
+  rpc GetDepartmentUsers(GetDepartmentUsersRequest) returns (GetDepartmentUsersResponse);
+}
+
+message GetUserProfileRequest {
+  string user_id = 1;
+}
+
+message GetUsersStatusRequest {
+  repeated string user_ids = 1;
+}
+
+message GetUsersStatusResponse {
+  message UserStatus {
+    string user_id = 1;
+    auth.UserStatus status = 2;
+    google.protobuf.Timestamp last_seen = 3;
+  }
+  repeated UserStatus statuses = 1;
+}
+
+message GetDepartmentUsersRequest {
+  string department = 1;
+  common.PaginationRequest pagination = 2;
+}
+
+message GetDepartmentUsersResponse {
+  repeated auth.UserProfile users = 1;
+  common.PaginationResponse pagination = 2;
+}
